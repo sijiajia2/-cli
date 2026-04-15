@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // \"\"' | { read -r f; echo \"$f\" | grep -q '飞书CLI能力介绍' && lark-cli +msg send --to ou_7dc6d110a2134aaf2c292a016b07fad8 --text \"$(cat /home/user/-cli/飞书CLI能力介绍.md)\"; } 2>/dev/null || true",
+            "statusMessage": "推送文档到飞书..."
+          }
+        ]
+      }
+    ]
+  }
+}
